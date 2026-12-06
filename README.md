@@ -7,7 +7,7 @@ This project is currently under active development. Kai focuses on flexible huma
 ## Supported Blender Versions
 
 Blender **4.5 LTS through 5.2 LTS** is supported (`>= 4.5.0, < 5.3.0`).
-The primary verification versions are Blender **4.5.15 LTS** and **5.2.3 LTS**.
+The primary verification versions are Blender **4.5.16 LTS** and **5.2.3 LTS**.
 Blender 4.2 LTS is outside the supported range from Kai 0.6.10 onward; historical verification records are retained.
 See [isolated validation procedures](tools/VALIDATION.md) for the test matrix and environment safety checks.
 
@@ -139,6 +139,14 @@ Planned:
 - Additional UI Improvements
 
 ## Changelog
+
+### v0.6.11 Preview — N-panel Version Display
+
+- Show `Mixamo Rig Kai v0.6.11` above Character in the MixamoKai N-panel
+- Read the displayed name/version from the installed Extension manifest, including when Blender removes legacy `bl_info`
+- Include the validated 0.6.10 Facial rename/shared-label fixes and Blender 4.5–5.2 support; rig, Eye and Facial behavior is unchanged in this UI update
+- Known production-file limits: opening a Blender 5.2 Zhao file in 4.5 can change unsupported editor/render data; excluding its saved UI while repeatedly saving can orphan the existing ReNim node tree. Preserve the production UI and work on copies
+- Known automated GUI limitation: calling the parent panel as a popover after save/reopen crashes Blender 5.2.3 in both 0.6.10 and 0.6.11. The root cause remains unresolved; this is separate from Gonsaku's successful manual 5.2.3 review
 
 ### v0.6.10 Preview — Blender 4.5 LTS to 5.2 LTS (Unreleased)
 

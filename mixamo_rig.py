@@ -23,6 +23,7 @@ from .kai_reference_template import DEFAULT_REFERENCE_TEMPLATE, KAI_REFERENCE_TE
 
 # Import lib functions
 from .lib import animation_compat
+from .lib.addon import get_addon_version_label
 from .lib.animation import bake_anim
 from .lib.armature import (
     enable_all_armature_layers,
@@ -6845,6 +6846,8 @@ class MR_PT_MenuMain(Panel, MixamoRigPanel):  # noqa: N801
         layt = self.layout
         layt.use_property_split = True
         layt.use_property_decorate = False
+
+        layt.label(text=get_addon_version_label())
 
         # col = layt.column(align=True)
         # col.scale_y = 1.3

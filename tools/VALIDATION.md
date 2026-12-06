@@ -113,12 +113,25 @@ blender --offline-mode --command extension install-file -r kai_qa -e <qa-output>
    --background --offline-mode --python-exit-code 1 --python (without factory-startup
    so the isolated repository/enable preferences are loaded).
 4. Inspect extension-result.json and logs. Verify existing repositories are
-   unchanged, only kai_qa was added, installed version is 0.6.10, classes/panels
+   unchanged, only kai_qa was added, the installed version matches the source manifest, classes/panels
    register, the MixamoKai category exists, and Rig generation/Rebuild succeeds.
 
-This script targets candidate 0.6.10. Update its expected version for later candidates.
+This script compares the installed version with the source manifest, and verifies
+the main N-panel draws the manifest name/version even without legacy `bl_info`.
 Native Extension modules do not retain the legacy bl_info attribute at runtime;
 verify installed metadata from blender_manifest.toml, and verify source bl_info separately.
+
+For Zhao production copies, preserve the saved UI (`load_ui=True`) when opening
+and repeatedly saving. With the UI excluded, its existing ReNim node tree can
+become unused and disappear on the second save/reopen, even without Kai edits.
+Blender 4.5 also warns about Zhao's newer 5.2 file format and unavailable render
+engine. Record these file/UI/render limits separately from Kai regressions.
+
+The automated `wm.call_panel(name="MR_PT_MenuMain")` path after production-file
+save/reopen crashes Blender 5.2.3 in both the 0.6.10 baseline and 0.6.11. Keep
+this shared native popover failure unresolved; verify the ordinary N-panel
+separately, and do not describe the popover test as passing because manual
+review passed.
 
 ## Automated GUI check
 
